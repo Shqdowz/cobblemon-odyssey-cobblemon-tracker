@@ -35,7 +35,6 @@
     area: c.area,
     type: spawnType(c.area),
     key: slug(c.name) + '@' + slug(c.area),
-    sheetName: c.sheetName || '',
     hay: fold([c.name, c.area, rarityLabel(c.rarity), c.rarity, spawnType(c.area)].join(' ')),
   }));
 
@@ -47,8 +46,6 @@
   for (const sp of species.values()) {
     sp.rarity = sp.spawns.map(s => s.rarity).sort((a, b) => rarityRank(a) - rarityRank(b))[0];
   }
-
-  const sheetAlias = new Map(spawns.filter(s => s.sheetName).map(s => [slug(s.sheetName), s.id]));
 
   const areas = new Map();     // area name -> { name, spawns[], ids:Set, order[] }
   for (const s of spawns) {
@@ -63,17 +60,14 @@
   const rarities = [...new Set(spawns.map(s => s.rarity))].sort((a, b) => rarityRank(a) - rarityRank(b));
   const speciesByRarity = new Map(rarities.map(r => [r, new Set(spawns.filter(s => s.rarity === r).map(s => s.id))]));
 
-  const loot = [];
-  for (const l of DATA.lootBalls) {
-    loot.push({ id: slug(l.area), area: l.area, red: l.red, gold: l.gold, sheetName: l.sheetName || '', multiple: !!l.multiple, hay: fold(l.area), n: loot.length });
-  }
-
   function bySpawn(a, b) {
     return rarityRank(a.rarity) - rarityRank(b.rarity) || a.name.localeCompare(b.name);
   }
 
   // ---------- saved progress ----------
-  const prog = { caught: new Set(), loot: {}, seenNews: '', name: '' };
+  // oldLoot: loot ball counts saved by older versions of the tracker. Loot balls moved to the
+  // Pokéloot Map, so they aren't shown any more, but they're kept in the save so nothing is lost.
+  const prog = { caught: new Set(), oldLoot: undefined, name: '' };
   let canSave = true;
 
   function probeStorage() {
@@ -92,11 +86,7 @@
 
   function adopt(obj) {
     prog.caught = new Set(Array.isArray(obj.caught) ? obj.caught.filter(x => typeof x === 'string') : []);
-    prog.loot = {};
-    for (const [id, v] of Object.entries(obj.loot || {})) {
-      if (v && typeof v === 'object') prog.loot[id] = { red: Math.max(0, v.red | 0), gold: Math.max(0, v.gold | 0) };
-    }
-    prog.seenNews = typeof obj.seenNews === 'string' ? obj.seenNews : prog.seenNews;
+    prog.oldLoot = obj.loot && typeof obj.loot === 'object' && Object.keys(obj.loot).length ? obj.loot : undefined;
     prog.name = typeof obj.name === 'string' ? obj.name.slice(0, 24) : prog.name;
     return applyRenames();
   }
@@ -105,18 +95,15 @@
     canSave = probeStorage();
     let raw = null;
     if (canSave) { try { raw = localStorage.getItem(STORE_KEY); } catch (e) { canSave = false; } }
-    const newestNews = latestNewsDate();
     if (raw) {
       try { if (adopt(JSON.parse(raw))) save(); } catch (e) { /* corrupted: start fresh */ }
-    } else {
-      prog.seenNews = newestNews;   // first visit: nothing to flag as new
     }
   }
 
   function save() {
     if (!canSave) return;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, caught: [...prog.caught], loot: prog.loot, seenNews: prog.seenNews, name: prog.name }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, caught: [...prog.caught], loot: prog.oldLoot, name: prog.name }));
     } catch (e) {
       canSave = false;
       $('#storage-notice').hidden = false;
@@ -130,10 +117,8 @@
 
   // ---------- view state ----------
   const state = {
-    tab: 'cobblemon',
     q: '', status: 'all', area: '', group: 'area',
     rarities: new Set(), types: new Set(),
-    lq: '', lsort: 'name', lhide: false,
   };
 
   const isCaught = id => prog.caught.has(id);
@@ -151,11 +136,6 @@
     for (const id of species.keys()) if (isCaught(id)) c++;
     return { caught: c, total: species.size };
   }
-
-  const lootGet = l => {
-    const v = prog.loot[l.id] || { red: 0, gold: 0 };
-    return { red: Math.min(v.red, l.red), gold: Math.min(v.gold, l.gold) };
-  };
 
   // ---------- rendering: cobblemon ----------
   const segs = (list) => '<span class="segs" aria-hidden="true">' +
@@ -281,117 +261,20 @@
     syncControls();
   }
 
-  // ---------- rendering: loot ----------
-  function renderLoot() {
-    let fr = 0, fg = 0, tr = 0, tg = 0;
-    for (const l of loot) { const v = lootGet(l); fr += v.red; fg += v.gold; tr += l.red; tg += l.gold; }
-    $('#l-red-n').textContent = `${fr} of ${tr}`;
-    $('#l-gold-n').textContent = `${fg} of ${tg}`;
-    $('#l-red-bar').style.width = (tr ? fr / tr * 100 : 0) + '%';
-    $('#l-gold-bar').style.width = (tg ? fg / tg * 100 : 0) + '%';
-    const all = tr + tg, got = fr + fg;
-    $('#l-pct').textContent = all && got === all ? 'Every loot ball found' : `${pct(got, all)}% complete`;
-
-    const q = fold(state.lq).trim();
-    let list = loot.filter(l => {
-      const v = lootGet(l);
-      if (state.lhide && v.red >= l.red && v.gold >= l.gold) return false;
-      if (q) for (const tok of q.split(/\s+/)) if (!l.hay.includes(tok)) return false;
-      return true;
-    });
-    const left = l => { const v = lootGet(l); return (l.red - v.red) + (l.gold - v.gold); };
-    const byName = (a, b) => a.area.localeCompare(b.area, 'en', { numeric: true });
-    if (state.lsort === 'most') list.sort((a, b) => left(b) - left(a) || byName(a, b));
-    else if (state.lsort === 'least') list.sort((a, b) => (left(a) || Infinity) - (left(b) || Infinity) || byName(a, b));   // finished areas last
-    else list.sort(byName);
-
-    $('#l-info').textContent = (q || state.lhide) ? `${list.length} of ${loot.length} areas` : '';
-
-    if (!list.length) {
-      $('#loot-list').innerHTML = `<div class="empty"><p><strong>No areas to show.</strong></p><p>${state.lhide && !q ? 'Every area is finished.' : 'Try a different search.'}</p></div>`;
-      return;
-    }
-
-    const stepper = (l, kind, have, max) => `
-      <div class="step ${kind}">
-        <span class="sl">${kind === 'red' ? 'Red' : 'Gold'}</span>
-        <button type="button" data-loot="${esc(l.id)}" data-kind="${kind}" data-d="-1" aria-label="One less ${kind} ball in ${esc(l.area)}"${have <= 0 ? ' disabled' : ''}>−</button>
-        <output aria-label="${kind} balls found in ${esc(l.area)}">${have}<span>/${max}</span></output>
-        <button type="button" data-loot="${esc(l.id)}" data-kind="${kind}" data-d="1" aria-label="One more ${kind} ball in ${esc(l.area)}"${have >= max ? ' disabled' : ''}>+</button>
-      </div>`;
-
-    $('#loot-list').innerHTML = list.map(l => {
-      const v = lootGet(l), rem = left(l);
-      const tipId = 'tip-' + l.id;
-      const info = l.multiple ? `<span class="tipwrap"><button type="button" class="info" aria-label="Why these numbers differ" aria-describedby="${esc(tipId)}">i</button><span class="tip" role="tooltip" id="${esc(tipId)}">There are multiple "${esc(l.area)}" areas contributing to the "${esc(l.area)}" Loot Ball count. This is why the numbers don't match the main area's numbers.</span></span>` : '';
-      return `<div class="lrow${rem === 0 ? ' done' : ''}">
-        <h3>${esc(l.area)}${info}</h3>
-        ${stepper(l, 'red', v.red, l.red)}
-        ${stepper(l, 'gold', v.gold, l.gold)}
-        <span class="left"><strong>${pct(v.red + v.gold, l.red + l.gold)}%</strong><span>${rem === 0 ? 'Done' : rem + ' left'}</span></span>
-      </div>`;
-    }).join('');
-  }
-
-  // ---------- rendering: updates ----------
-  function latestNewsDate() {
-    const c = UPDATES.changelog || [];
-    return c.length ? c[0].date : '';
-  }
-
-  function renderNews() {
-    const c = UPDATES.changelog || [];
-    $('#news').innerHTML = c.length
-      ? c.map(e => `<article class="entry"><h3>${esc(e.title || 'Update')}</h3><time datetime="${esc(e.date)}">${esc(fmtDate(e.date))}</time><ul>${(e.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')
-      : '<p>Nothing new yet.</p>';
-    const stamp = latestNewsDate();
-    $('#data-date').textContent = stamp ? fmtDate(stamp) : '';
-    const unseen = stamp && prog.seenNews !== stamp;
-    $('#news-dot').hidden = !unseen;
-    $('#news-dot-label').hidden = !unseen;
-  }
-
-  function fmtDate(d) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
-    if (!m) return d || '';
-    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  }
-
-  // ---------- tabs ----------
-  function showTab() {
-    const name = (location.hash || '#cobblemon').slice(1);
-    state.tab = ['cobblemon', 'loot', 'updates'].includes(name) ? name : 'cobblemon';
-    $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + state.tab; });
-    $$('.tabs a').forEach(a => { if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (state.tab === 'updates') {
-      const stamp = latestNewsDate();
-      if (prog.seenNews !== stamp) { prog.seenNews = stamp; save(); renderNews(); }
-    }
-    renderAll();
-  }
-
-  function renderAll() {
-    if (state.tab === 'cobblemon') renderCobblemon();
-    else if (state.tab === 'loot') renderLoot();
-    else renderNews();
-  }
+  const renderAll = () => renderCobblemon();
 
   // ---------- events ----------
   function keepFocus(fn) {
     const el = document.activeElement;
-    const sel = el && el.matches && (
-      el.matches('#list input[data-key]') ? `#list input[data-key="${CSS.escape(el.dataset.key)}"]` :
-      el.matches('#loot-list button[data-loot]') ? `#loot-list button[data-loot="${CSS.escape(el.dataset.loot)}"][data-kind="${el.dataset.kind}"][data-d="${el.dataset.d}"]` : null);
+    const sel = el && el.matches && el.matches('#list input[data-key]') ? `#list input[data-key="${CSS.escape(el.dataset.key)}"]` : null;
     fn();
     if (sel) {
       const again = $(sel);
-      if (again && !again.disabled) again.focus({ preventScroll: true });
-      else if (el.dataset.loot) { const other = $(`#loot-list button[data-loot="${CSS.escape(el.dataset.loot)}"][data-kind="${el.dataset.kind}"]:not([disabled])`); if (other) other.focus({ preventScroll: true }); }
+      if (again) again.focus({ preventScroll: true });
     }
   }
 
   function bind() {
-    window.addEventListener('hashchange', showTab);
 
     $('#list').addEventListener('change', e => {
       const box = e.target.closest('input[data-id]');
@@ -425,36 +308,11 @@
       renderAreaList(); renderList(); syncControls();
     });
 
-    $('#l-q').addEventListener('input', e => { state.lq = e.target.value; renderLoot(); });
-    $('#l-sort').addEventListener('change', e => { state.lsort = e.target.value; renderLoot(); });
-    $('#l-hide').addEventListener('change', e => { state.lhide = e.target.checked; renderLoot(); });
-    $('#loot-list').addEventListener('click', e => {
-      const b = e.target.closest('button[data-loot]');
-      if (!b) return;
-      const l = loot.find(x => x.id === b.dataset.loot);
-      const cur = lootGet(l);
-      const kind = b.dataset.kind;
-      const next = Math.max(0, Math.min(l[kind], cur[kind] + (+b.dataset.d)));
-      prog.loot[l.id] = { ...cur, [kind]: next };
-      save();
-      keepFocus(renderLoot);
-    });
-
-    // [i] notes: hover and keyboard focus are handled in CSS; a click or tap toggles them for touch screens
-    document.addEventListener('click', e => {
-      const btn = e.target.closest('.info');
-      $$('.tipwrap.open').forEach(w => { if (!btn || w !== btn.parentElement) w.classList.remove('open'); });
-      if (btn) btn.parentElement.classList.toggle('open');
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') $$('.tipwrap.open').forEach(w => w.classList.remove('open'));
-    });
-
     document.addEventListener('keydown', e => {
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       if (t && (t.matches('input, textarea, select') || t.isContentEditable)) return;
-      const box = state.tab === 'loot' ? $('#l-q') : state.tab === 'cobblemon' ? $('#f-q') : null;
+      const box = $('#f-q');
       if (box) { e.preventDefault(); box.focus(); }
     });
 
@@ -480,13 +338,7 @@
     });
     let areasDone = 0;
     for (const n of areaNames) { const st = areaStats(n); if (st.total && st.caught === st.total) areasDone++; }
-    let fr = 0, fg = 0, tr = 0, tg = 0, lootDone = 0;
-    for (const l of loot) {
-      const v = lootGet(l);
-      fr += v.red; fg += v.gold; tr += l.red; tg += l.gold;
-      if (v.red >= l.red && v.gold >= l.gold) lootDone++;
-    }
-    return { t, byRarity, areasDone, areaTotal: areaNames.length, fr, fg, tr, tg, lootDone, lootTotal: loot.length };
+    return { t, byRarity, areasDone, areaTotal: areaNames.length };
   }
 
   const siteUrl = () => /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
@@ -499,8 +351,6 @@
       `Cobblemon: ${s.t.caught}/${s.t.total} (${pct(s.t.caught, s.t.total)}%)`,
       s.byRarity.map(x => `${rarityLabel(x.r)} ${x.c}/${x.n}`).join(' | '),
       `Areas completed: ${s.areasDone}/${s.areaTotal}`,
-      `Loot balls: Red ${s.fr}/${s.tr} | Gold ${s.fg}/${s.tg} (${pct(s.fr + s.fg, s.tr + s.tg)}%)`,
-      `Loot areas finished: ${s.lootDone}/${s.lootTotal}`,
     ];
     const url = siteUrl();
     if (url) lines.push(url);
@@ -556,7 +406,7 @@
 
     // mosaic: one square per species, filled once caught
     const cells = [...species.values()].sort((a, b) => rarityRank(a.rarity) - rarityRank(b.rarity) || a.name.localeCompare(b.name));
-    const mx = 460, my = 132, mw = W - 64 - mx, mh = 262, gap = 4;
+    const mx = 460, my = 132, mw = W - 64 - mx, mh = H - 72 - my, gap = 4;
     let size = 20, cols = 1;
     for (; size > 7; size--) {
       cols = Math.max(1, Math.floor((mw + gap) / (size + gap)));
@@ -569,24 +419,6 @@
       if (isCaught(sp.id)) { c.fillStyle = rc; c.fill(); }
       else { c.globalAlpha = 0.16; c.fillStyle = rc; c.fill(); c.globalAlpha = 0.3; c.lineWidth = 1; c.strokeStyle = rc; c.stroke(); c.globalAlpha = 1; }
     });
-
-    // loot balls
-    const bars = [
-      ['Red balls', s.fr, s.tr, col('--red')],
-      ['Gold balls', s.fg, s.tg, col('--gold')],
-    ];
-    let ly = 446;
-    for (const [label, have, total, color] of bars) {
-      font(600, 22); c.fillStyle = col('--text'); c.textAlign = 'left'; c.fillText(label, mx, ly);
-      c.textAlign = 'right'; c.fillText(`${have} of ${total}`, W - 64, ly); c.textAlign = 'left';
-      rr(mx, ly + 12, mw, 12, 6); c.fillStyle = '#0b151b'; c.fill();
-      if (total && have) { rr(mx, ly + 12, Math.max(12, mw * have / total), 12, 6); c.fillStyle = color; c.fill(); }
-      ly += 58;
-    }
-    font(500, 20); c.fillStyle = col('--muted');
-    c.fillText(`Loot areas finished: ${s.lootDone} of ${s.lootTotal}`, mx, ly + 8);
-    font(700, 20); c.fillStyle = col('--accent'); c.textAlign = 'right';
-    c.fillText(`${pct(s.fr + s.fg, s.tr + s.tg)}% complete`, W - 64, ly + 8); c.textAlign = 'left';
 
     // footer
     const url = siteUrl().replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -658,7 +490,7 @@
 
   // ---------- backup dialog ----------
   function snapshot() {
-    return JSON.stringify({ app: 'cobblemon-odyssey-tracker', v: 1, caught: [...prog.caught].sort(), loot: prog.loot, name: prog.name }, null, 2);
+    return JSON.stringify({ app: 'cobblemon-odyssey-tracker', v: 1, caught: [...prog.caught].sort(), loot: prog.oldLoot, name: prog.name }, null, 2);
   }
 
   function say(msg, bad) {
@@ -676,42 +508,6 @@
     renderAll();
     const t = totals();
     say(`Restored. ${t.caught} of ${t.total} Cobblemon marked as caught.`);
-  }
-
-  function importSheet(text) {
-    const renames = {};
-    for (const [from, to] of Object.entries(UPDATES.renames || {})) renames[slug(from)] = slug(to);
-    let newly = 0, lootAreas = 0;
-    const unknown = [], seen = {};
-    for (const line of text.split(/\r?\n/)) {
-      const cols = line.split('\t').map(c => c.trim());
-      if (cols.length < 2) continue;
-      if (/^(true|false)$/i.test(cols[0])) {
-        if (!/^true$/i.test(cols[0])) continue;
-        let id = slug(cols[1]);
-        id = renames[id] || sheetAlias.get(id) || id;
-        if (!species.has(id)) { if (cols[1]) unknown.push(cols[1]); continue; }
-        if (!prog.caught.has(id)) { prog.caught.add(id); newly++; }
-      } else if (cols.length >= 3 && /^\d+$/.test(cols[1]) && /^\d+$/.test(cols[2])) {
-        let id = slug(cols[0]);
-        seen[id] = (seen[id] || 0) + 1;
-        if (seen[id] > 1) id += '-' + seen[id];
-        const l = loot.find(x => x.id === id || (x.sheetName && slug(x.sheetName) === id));
-        if (!l) { unknown.push(cols[0]); continue; }
-        id = l.id;
-        prog.loot[id] = { red: Math.min(l.red, +cols[1]), gold: Math.min(l.gold, +cols[2]) };
-        lootAreas++;
-      }
-    }
-    if (!newly && !lootAreas && !unknown.length) return say('Nothing to import. Copy the columns from the sheet, including the TRUE and FALSE cells, and paste again.', true);
-    save();
-    renderAll();
-    const bits = [];
-    if (newly) bits.push(`${newly} Cobblemon marked as caught`);
-    if (lootAreas) bits.push(`loot balls set for ${lootAreas} areas`);
-    let msg = bits.length ? 'Imported: ' + bits.join(', ') + '.' : 'No new Cobblemon to mark.';
-    if (unknown.length) msg += ` Not found here: ${[...new Set(unknown)].slice(0, 8).join(', ')}${unknown.length > 8 ? ', and more' : ''}.`;
-    say(msg, !bits.length);
   }
 
   function bindBackup() {
@@ -742,11 +538,6 @@
       if (!t) return say('Paste your backup text first.', true);
       restoreFrom(t);
     });
-    $('#b-import').addEventListener('click', () => {
-      const t = $('#b-sheet').value;
-      if (!t.trim()) return say('Paste the copied sheet data first.', true);
-      importSheet(t);
-    });
 
     let armed = null;
     $('#b-reset').addEventListener('click', e => {
@@ -758,7 +549,7 @@
       }
       clearTimeout(armed); armed = null;
       btn.textContent = 'Reset all progress';
-      prog.caught = new Set(); prog.loot = {};
+      prog.caught = new Set(); prog.oldLoot = undefined;
       save(); renderAll();
       say('All progress cleared.');
     });
@@ -774,7 +565,6 @@
   load();
   $('#storage-notice').hidden = canSave;
   buildChips();
-  renderNews();
   bind();
-  showTab();
+  renderAll();
 })();

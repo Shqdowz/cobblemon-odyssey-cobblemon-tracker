@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cobblemon Odyssey Tracker</title>
-  <meta name="description" content="Track the Cobblemon you have caught and the loot balls you have found in Cobblemon Odyssey.">
+  <title>Cobblemon Odyssey Cobblemon Tracker</title>
+  <meta name="description" content="Track the Cobblemon you have caught in Cobblemon Odyssey.">
   <meta name="theme-color" content="#0e1a22">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1a22'/%3E%3Cg fill='%235fd3c0'%3E%3Crect x='6' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='6' width='6' height='6' rx='1.5' opacity='.5'/%3E%3Crect x='20' y='6' width='6' height='6' rx='1.5'/%3E%3Crect x='6' y='13' width='6' height='6' rx='1.5' opacity='.5'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='13' width='6' height='6' rx='1.5' opacity='.5'/%3E%3Crect x='6' y='20' width='6' height='6' rx='1.5'/%3E%3Crect x='13' y='20' width='6' height='6' rx='1.5'/%3E%3Crect x='20' y='20' width='6' height='6' rx='1.5' opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -14,12 +14,10 @@
 
   <header class="top">
     <div class="wrap top-inner">
-      <h1 class="brand">Cobblemon Odyssey <span>Tracker</span></h1>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#cobblemon" data-tab="cobblemon">Cobblemon</a>
-        <a href="#loot" data-tab="loot">Loot balls</a>
-        <a href="#updates" data-tab="updates">Updates<i class="dot" id="news-dot" hidden></i><span class="sr" id="news-dot-label" hidden> (new)</span></a>
-      </nav>
+      <div class="brandbox">
+        <a class="home" href="https://shqdowz.github.io/cobblemon-odyssey-tools/" aria-label="All tools" title="All tools"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 9.2 10 3.5l7 5.7V16a1 1 0 0 1-1 1h-3.6v-4.8H7.6V17H4a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+        <h1 class="brand">Cobblemon Odyssey <span>Cobblemon Tracker</span></h1>
+      </div>
       <div class="top-actions">
         <button class="btn" id="open-share" type="button">Share</button>
         <button class="btn" id="open-backup" type="button">Backup</button>
@@ -36,7 +34,7 @@
   <main id="main" class="wrap">
 
     <!-- Cobblemon -->
-    <section id="view-cobblemon" class="view" hidden aria-label="Cobblemon">
+    <section id="view-cobblemon" class="view" aria-label="Cobblemon">
       <div class="hero panel">
         <div class="hero-side">
           <p class="hero-count"><strong id="h-caught">0</strong> of <span id="h-total">0</span> caught</p>
@@ -90,51 +88,7 @@
       </div>
     </section>
 
-    <!-- Loot balls -->
-    <section id="view-loot" class="view" hidden aria-label="Loot balls">
-      <div class="hero panel loot-hero">
-        <div class="lbar red"><div class="lbar-head"><span>Red balls</span><span id="l-red-n"></span></div><div class="track"><i id="l-red-bar"></i></div></div>
-        <div class="lbar gold"><div class="lbar-head"><span>Gold balls</span><span id="l-gold-n"></span></div><div class="track"><i id="l-gold-bar"></i></div></div>
-        <p class="hero-pct" id="l-pct"></p>
-      </div>
-
-      <div class="toolbar loot-toolbar">
-        <div class="search">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="l-q" type="search" placeholder="Search areas" autocomplete="off" spellcheck="false" aria-label="Search loot ball areas">
-        </div>
-        <div class="row-controls">
-          <label class="select">
-            <span class="sr">Sort</span>
-            <select id="l-sort">
-              <option value="name">A to Z</option>
-              <option value="most">Most left to find</option>
-              <option value="least">Least left to find</option>
-            </select>
-          </label>
-          <label class="check"><input type="checkbox" id="l-hide"> <span>Hide finished areas</span></label>
-        </div>
-      </div>
-
-      <p class="result-info" id="l-info" aria-live="polite"></p>
-      <div class="loot" id="loot-list"></div>
-    </section>
-
-    <!-- Updates and about -->
-    <section id="view-updates" class="view prose" hidden aria-label="Updates">
-      <h2>Updates</h2>
-      <div id="news"></div>
-
-      <h2>About this tracker</h2>
-      <p>The Cobblemon list is based on AriaBnuuy's Pokémon Location Guide. The goal is every Cobblemon shown in the in-game PokéNav and FishingNav, plus Honey Tree spawns.</p>
-      <p>Some Cobblemon might be missing or have a wrong name, and some may be merged or split differently than you expect. If you spot one, tell me on Discord: <strong>@shqdowz</strong>.</p>
-      <p>Catching a Cobblemon ticks it everywhere it spawns, and the totals count each one once. Your progress lives in this browser only. Use Backup to copy it to another device.</p>
-    </section>
   </main>
-
-  <footer class="wrap foot">
-    <span>Data updated <span id="data-date"></span></span>
-  </footer>
 
   <dialog id="backup" aria-labelledby="backup-title">
     <form method="dialog" class="dlg-head">
@@ -162,15 +116,8 @@
     </section>
 
     <section>
-      <h3>Bring over your Google Sheet</h3>
-      <p>In your copy of the sheet, select columns A and B of the Cobblemon Tracker (Caught? and Name), copy, and paste here. To bring loot balls too, copy columns A to C of the Loot Ball Tracker and paste them as well. Anything already ticked here stays ticked.</p>
-      <textarea id="b-sheet" rows="4" placeholder="Paste from the sheet here" spellcheck="false" aria-label="Pasted sheet data"></textarea>
-      <div class="actions"><button type="button" class="btn" id="b-import">Import</button></div>
-    </section>
-
-    <section>
       <h3>Start over</h3>
-      <p>Clears every Cobblemon and loot ball you have ticked in this browser.</p>
+      <p>Clears every Cobblemon you have ticked in this browser.</p>
       <div class="actions"><button type="button" class="btn danger" id="b-reset">Reset all progress</button></div>
     </section>
 
