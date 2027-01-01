@@ -67,7 +67,7 @@
   // ---------- saved progress ----------
   // oldLoot: loot ball counts saved by older versions of the tracker. Loot balls moved to the
   // Pokéloot Map, so they aren't shown any more, but they're kept in the save so nothing is lost.
-  const prog = { caught: new Set(), oldLoot: undefined, seenNews: '', name: '' };
+  const prog = { caught: new Set(), oldLoot: undefined, name: '' };
   let canSave = true;
 
   function probeStorage() {
@@ -87,7 +87,6 @@
   function adopt(obj) {
     prog.caught = new Set(Array.isArray(obj.caught) ? obj.caught.filter(x => typeof x === 'string') : []);
     prog.oldLoot = obj.loot && typeof obj.loot === 'object' && Object.keys(obj.loot).length ? obj.loot : undefined;
-    prog.seenNews = typeof obj.seenNews === 'string' ? obj.seenNews : prog.seenNews;
     prog.name = typeof obj.name === 'string' ? obj.name.slice(0, 24) : prog.name;
     return applyRenames();
   }
@@ -96,18 +95,15 @@
     canSave = probeStorage();
     let raw = null;
     if (canSave) { try { raw = localStorage.getItem(STORE_KEY); } catch (e) { canSave = false; } }
-    const newestNews = latestNewsDate();
     if (raw) {
       try { if (adopt(JSON.parse(raw))) save(); } catch (e) { /* corrupted: start fresh */ }
-    } else {
-      prog.seenNews = newestNews;   // first visit: nothing to flag as new
     }
   }
 
   function save() {
     if (!canSave) return;
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, caught: [...prog.caught], loot: prog.oldLoot, seenNews: prog.seenNews, name: prog.name }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, caught: [...prog.caught], loot: prog.oldLoot, name: prog.name }));
     } catch (e) {
       canSave = false;
       $('#storage-notice').hidden = false;
@@ -121,7 +117,6 @@
 
   // ---------- view state ----------
   const state = {
-    tab: 'cobblemon',
     q: '', status: 'all', area: '', group: 'area',
     rarities: new Set(), types: new Set(),
   };
@@ -266,47 +261,7 @@
     syncControls();
   }
 
-  // ---------- rendering: updates ----------
-  function latestNewsDate() {
-    const c = UPDATES.changelog || [];
-    return c.length ? c[0].date : '';
-  }
-
-  function renderNews() {
-    const c = UPDATES.changelog || [];
-    $('#news').innerHTML = c.length
-      ? c.map(e => `<article class="entry"><h3>${esc(e.title || 'Update')}</h3><time datetime="${esc(e.date)}">${esc(fmtDate(e.date))}</time><ul>${(e.items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')
-      : '<p>Nothing new yet.</p>';
-    const stamp = latestNewsDate();
-    $('#data-date').textContent = stamp ? fmtDate(stamp) : '';
-    const unseen = stamp && prog.seenNews !== stamp;
-    $('#news-dot').hidden = !unseen;
-    $('#news-dot-label').hidden = !unseen;
-  }
-
-  function fmtDate(d) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
-    if (!m) return d || '';
-    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  }
-
-  // ---------- tabs ----------
-  function showTab() {
-    const name = (location.hash || '#cobblemon').slice(1);
-    state.tab = ['cobblemon', 'updates'].includes(name) ? name : 'cobblemon';
-    $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + state.tab; });
-    $$('.tabs a').forEach(a => { if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (state.tab === 'updates') {
-      const stamp = latestNewsDate();
-      if (prog.seenNews !== stamp) { prog.seenNews = stamp; save(); renderNews(); }
-    }
-    renderAll();
-  }
-
-  function renderAll() {
-    if (state.tab === 'cobblemon') renderCobblemon();
-    else renderNews();
-  }
+  const renderAll = () => renderCobblemon();
 
   // ---------- events ----------
   function keepFocus(fn) {
@@ -320,7 +275,6 @@
   }
 
   function bind() {
-    window.addEventListener('hashchange', showTab);
 
     $('#list').addEventListener('change', e => {
       const box = e.target.closest('input[data-id]');
@@ -358,7 +312,7 @@
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       if (t && (t.matches('input, textarea, select') || t.isContentEditable)) return;
-      const box = state.tab === 'cobblemon' ? $('#f-q') : null;
+      const box = $('#f-q');
       if (box) { e.preventDefault(); box.focus(); }
     });
 
@@ -611,7 +565,6 @@
   load();
   $('#storage-notice').hidden = canSave;
   buildChips();
-  renderNews();
   bind();
-  showTab();
+  renderAll();
 })();

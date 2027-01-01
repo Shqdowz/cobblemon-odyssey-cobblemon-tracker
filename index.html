@@ -15,10 +15,6 @@
   <header class="top">
     <div class="wrap top-inner">
       <h1 class="brand">Cobblemon Odyssey <span>Tracker</span></h1>
-      <nav class="tabs" aria-label="Sections">
-        <a href="#cobblemon" data-tab="cobblemon">Cobblemon</a>
-        <a href="#updates" data-tab="updates">Updates<i class="dot" id="news-dot" hidden></i><span class="sr" id="news-dot-label" hidden> (new)</span></a>
-      </nav>
       <div class="top-actions">
         <button class="btn" id="open-share" type="button">Share</button>
         <button class="btn" id="open-backup" type="button">Backup</button>
@@ -35,7 +31,7 @@
   <main id="main" class="wrap">
 
     <!-- Cobblemon -->
-    <section id="view-cobblemon" class="view" hidden aria-label="Cobblemon">
+    <section id="view-cobblemon" class="view" aria-label="Cobblemon">
       <div class="hero panel">
         <div class="hero-side">
           <p class="hero-count"><strong id="h-caught">0</strong> of <span id="h-total">0</span> caught</p>
@@ -89,21 +85,7 @@
       </div>
     </section>
 
-    <!-- Updates and about -->
-    <section id="view-updates" class="view prose" hidden aria-label="Updates">
-      <h2>Updates</h2>
-      <div id="news"></div>
-
-      <h2>About this tracker</h2>
-      <p>The Cobblemon list is based on AriaBnuuy's Pokémon Location Guide. The goal is every Cobblemon shown in the in-game PokéNav and FishingNav, plus Honey Tree spawns.</p>
-      <p>Some Cobblemon might be missing or have a wrong name, and some may be merged or split differently than you expect. If you spot one, tell me on Discord: <strong>@shqdowz</strong>.</p>
-      <p>Catching a Cobblemon ticks it everywhere it spawns, and the totals count each one once. Your progress lives in this browser only. Use Backup to copy it to another device.</p>
-    </section>
   </main>
-
-  <footer class="wrap foot">
-    <span>Data updated <span id="data-date"></span></span>
-  </footer>
 
   <dialog id="backup" aria-labelledby="backup-title">
     <form method="dialog" class="dlg-head">
