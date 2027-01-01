@@ -15,6 +15,7 @@ window.TRACKER_DATA = {
     { name: "Dunsparce", rarity: "Uncommon", area: "Asterval Mountains" },
     { name: "Mienfoo", rarity: "Uncommon", area: "Asterval Mountains" },
     { name: "Pawmi", rarity: "Uncommon", area: "Asterval Mountains" },
+
     { name: "Pamcham", rarity: "Common", area: "Bamboo Forest" },
     { name: "Poltchageist", rarity: "Common", area: "Bamboo Forest" },
     { name: "Sawk", rarity: "Common", area: "Bamboo Forest" },
@@ -28,6 +29,7 @@ window.TRACKER_DATA = {
     { name: "Komala", rarity: "Uncommon", area: "Bamboo Forest" },
     { name: "Pangoro", rarity: "Uncommon", area: "Bamboo Forest" },
     { name: "Tinkatuff", rarity: "Uncommon", area: "Bamboo Forest" },
+
     { name: "Dewpider", rarity: "Common", area: "Belledia Forest" },
     { name: "Joltik", rarity: "Common", area: "Belledia Forest" },
     { name: "Nincada", rarity: "Common", area: "Belledia Forest" },
@@ -42,6 +44,7 @@ window.TRACKER_DATA = {
     { name: "Illumise", rarity: "Uncommon", area: "Belledia Forest" },
     { name: "Paras", rarity: "Uncommon", area: "Belledia Forest" },
     { name: "Volbeat", rarity: "Uncommon", area: "Belledia Forest" },
+
     { name: "Binacle", rarity: "Common", area: "Dawn River" },
     { name: "Chewtle", rarity: "Common", area: "Dawn River" },
     { name: "Flamigo", rarity: "Common", area: "Dawn River" },
@@ -51,6 +54,7 @@ window.TRACKER_DATA = {
     { name: "Totodile", rarity: "Ultra Rare", area: "Dawn River" },
     { name: "Quagsire", rarity: "Uncommon", area: "Dawn River" },
     { name: "Drednaw", rarity: "Uncommon", area: "Dawn River" },
+
     { name: "Axew", rarity: "Common", area: "Dragon Vale" },
     { name: "Donphan", rarity: "Common", area: "Dragon Vale" },
     { name: "Druddigon", rarity: "Common", area: "Dragon Vale" },
@@ -63,10 +67,12 @@ window.TRACKER_DATA = {
     { name: "Fraxure", rarity: "Uncommon", area: "Dragon Vale" },
     { name: "Nidoking", rarity: "Uncommon", area: "Dragon Vale" },
     { name: "Nidoqueen", rarity: "Uncommon", area: "Dragon Vale" },
+
     { name: "Magikarp", rarity: "Common", area: "Dragon Vale (fishing)" },
     { name: "Dondozo", rarity: "Rare", area: "Dragon Vale (fishing)" },
     { name: "Dratini", rarity: "Ultra Rare", area: "Dragon Vale (fishing)" },
     { name: "Qwilfish (Hisuian)", rarity: "Uncommon", area: "Dragon Vale (fishing)" },
+
     { name: "Blipbug", rarity: "Common", area: "Edge of Belledia" },
     { name: "Caterpie", rarity: "Common", area: "Edge of Belledia" },
     { name: "Scatterbug", rarity: "Common", area: "Edge of Belledia" },
@@ -81,6 +87,7 @@ window.TRACKER_DATA = {
     { name: "Burmy", rarity: "Uncommon", area: "Edge of Belledia" },
     { name: "Grubbin", rarity: "Uncommon", area: "Edge of Belledia" },
     { name: "Sewaddle", rarity: "Uncommon", area: "Edge of Belledia" },
+
     { name: "Butterfree", rarity: "Common", area: "Enchanted Forest" },
     { name: "Gloom", rarity: "Common", area: "Enchanted Forest" },
     { name: "Gossifleur", rarity: "Common", area: "Enchanted Forest" },
@@ -94,6 +101,7 @@ window.TRACKER_DATA = {
     { name: "Ralts", rarity: "Ultra Rare", area: "Enchanted Forest" },
     { name: "Clefairy", rarity: "Uncommon", area: "Enchanted Forest" },
     { name: "Jigglypuff", rarity: "Uncommon", area: "Enchanted Forest" },
+
     { name: "Klink", rarity: "Common", area: "Energy Sector" },
     { name: "Magnemite", rarity: "Common", area: "Energy Sector" },
     { name: "Varoom", rarity: "Common", area: "Energy Sector" },
@@ -106,6 +114,7 @@ window.TRACKER_DATA = {
     { name: "Klang", rarity: "Uncommon", area: "Energy Sector" },
     { name: "Klefki", rarity: "Uncommon", area: "Energy Sector" },
     { name: "Magneton", rarity: "Uncommon", area: "Energy Sector" },
+
     { name: "Bronzor", rarity: "Common", area: "Ferys Passage" },
     { name: "Falinks", rarity: "Common", area: "Ferys Passage" },
     { name: "Forretress", rarity: "Common", area: "Ferys Passage" },
@@ -117,6 +126,7 @@ window.TRACKER_DATA = {
     { name: "Lairon", rarity: "Uncommon", area: "Ferys Passage" },
     { name: "Nosepass", rarity: "Uncommon", area: "Ferys Passage" },
     { name: "Mawile", rarity: "Uncommon", area: "Ferys Passage" },
+
     { name: "Banette", rarity: "Common", area: "Fortress of Echoes" },
     { name: "Gothita", rarity: "Common", area: "Fortress of Echoes" },
     { name: "Shelmet", rarity: "Common", area: "Fortress of Echoes" },
@@ -128,20 +138,24 @@ window.TRACKER_DATA = {
     { name: "Dusclops", rarity: "Uncommon", area: "Fortress of Echoes" },
     { name: "Escavalier", rarity: "Uncommon", area: "Fortress of Echoes" },
     { name: "Gothorita", rarity: "Uncommon", area: "Fortress of Echoes" },
+
     { name: "Bergmite", rarity: "Common", area: "Frozen Gorge" },
     { name: "Cubchoo", rarity: "Common", area: "Frozen Gorge" },
     { name: "Sneasel (Hisuian)", rarity: "Rare", area: "Frozen Gorge" },
     { name: "Darumaka (Galarian)", rarity: "Ultra Rare", area: "Frozen Gorge" },
     { name: "Cryogonal", rarity: "Uncommon", area: "Frozen Gorge" },
     { name: "Makuhita", rarity: "Uncommon", area: "Frozen Gorge" },
+
     { name: "Cetoddle", rarity: "Common", area: "Frozen Plains" },
     { name: "Piloswine", rarity: "Common", area: "Frozen Plains" },
     { name: "Snorunt", rarity: "Common", area: "Frozen Plains" },
+    { name: "Mr. Mime (Galarian)", rarity: "Rare", area: "Frozen Plains" },
     { name: "Sneasel", rarity: "Rare", area: "Frozen Plains" },
     { name: "Frigibax", rarity: "Ultra Rare", area: "Frozen Plains" },
     { name: "Braviary (Hisuian)", rarity: "Uncommon", area: "Frozen Plains" },
     { name: "Hitmonchan", rarity: "Uncommon", area: "Frozen Plains" },
     { name: "Hitmonlee", rarity: "Uncommon", area: "Frozen Plains" },
+
     { name: "Baltoy", rarity: "Common", area: "Great Desert" },
     { name: "Cacnea", rarity: "Common", area: "Great Desert" },
     { name: "Hippopotas", rarity: "Common", area: "Great Desert" },
@@ -153,6 +167,7 @@ window.TRACKER_DATA = {
     { name: "Arbok", rarity: "Uncommon", area: "Great Desert" },
     { name: "Cacturne", rarity: "Uncommon", area: "Great Desert" },
     { name: "Skorupi", rarity: "Uncommon", area: "Great Desert" },
+
     { name: "Burmy (sandy)", rarity: "Common", area: "Great Desert Oasis" },
     { name: "Numel", rarity: "Common", area: "Great Desert Oasis" },
     { name: "Yanma", rarity: "Common", area: "Great Desert Oasis" },
@@ -160,6 +175,7 @@ window.TRACKER_DATA = {
     { name: "Ditto", rarity: "Ultra Rare", area: "Great Desert Oasis" },
     { name: "Centiskorch", rarity: "Uncommon", area: "Great Desert Oasis" },
     { name: "Masquerain", rarity: "Uncommon", area: "Great Desert Oasis" },
+
     { name: "Bramblin", rarity: "Common", area: "Heart of Belledia" },
     { name: "Fomantis", rarity: "Common", area: "Heart of Belledia" },
     { name: "Karrablast", rarity: "Common", area: "Heart of Belledia" },
@@ -172,8 +188,10 @@ window.TRACKER_DATA = {
     { name: "Gourgeist", rarity: "Uncommon", area: "Heart of Belledia" },
     { name: "Lokix", rarity: "Uncommon", area: "Heart of Belledia" },
     { name: "Trevenant", rarity: "Uncommon", area: "Heart of Belledia" },
+
     { name: "Combee", rarity: "N/A", area: "Honey Tree - Asterval Mountains" },
     { name: "Teddiursa", rarity: "N/A", area: "Honey Tree - Asterval Mountains" },
+
     { name: "Beedrill", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
     { name: "Chatot", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
     { name: "Combee", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
@@ -183,22 +201,27 @@ window.TRACKER_DATA = {
     { name: "Munchlax", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
     { name: "Shroodle", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
     { name: "Teddiursa", rarity: "N/A", area: "Honey Tree - Edge of Belledia" },
+
     { name: "Beedrill", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
     { name: "Grafaiai", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
     { name: "Munchlax", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
     { name: "Ribombee", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
     { name: "Ursaring", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
     { name: "Vespiquen", rarity: "N/A", area: "Honey Tree - Road 5 (east)" },
+
+    { name: "Beedrill", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Chatot", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Grafaiai", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Heracross", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Primeape", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Ursaring", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
     { name: "Vespiquen", rarity: "N/A", area: "Honey Tree - Road 5 (north)" },
+
     { name: "Chatot", rarity: "N/A", area: "Honey Tree - Road 5 (south)" },
     { name: "Grafaiai", rarity: "N/A", area: "Honey Tree - Road 5 (south)" },
     { name: "Ribombee", rarity: "N/A", area: "Honey Tree - Road 5 (south)" },
     { name: "Vespiquen", rarity: "N/A", area: "Honey Tree - Road 5 (south)" },
+
     { name: "Diglett", rarity: "Common", area: "Khazar Quarry" },
     { name: "Geodude", rarity: "Common", area: "Khazar Quarry" },
     { name: "Machop", rarity: "Common", area: "Khazar Quarry" },
@@ -211,6 +234,7 @@ window.TRACKER_DATA = {
     { name: "Roggenrola", rarity: "Uncommon", area: "Khazar Quarry" },
     { name: "Rolycoly", rarity: "Uncommon", area: "Khazar Quarry" },
     { name: "Timburr", rarity: "Uncommon", area: "Khazar Quarry" },
+
     { name: "Panpour", rarity: "Common", area: "Lakita Jungle" },
     { name: "Pansage", rarity: "Common", area: "Lakita Jungle" },
     { name: "Pansear", rarity: "Common", area: "Lakita Jungle" },
@@ -224,16 +248,19 @@ window.TRACKER_DATA = {
     { name: "Lurantis", rarity: "Uncommon", area: "Lakita Jungle" },
     { name: "Scraggy", rarity: "Uncommon", area: "Lakita Jungle", sheetName: "Scrafty" },
     { name: "Slakoth", rarity: "Uncommon", area: "Lakita Jungle" },
+
     { name: "Magikarp", rarity: "Common", area: "Lakita Jungle (fishing)" },
     { name: "Carvanha", rarity: "Rare", area: "Lakita Jungle (fishing)" },
     { name: "Alomomola", rarity: "Ultra Rare", area: "Lakita Jungle (fishing)" },
     { name: "Basculin", rarity: "Uncommon", area: "Lakita Jungle (fishing)" },
+
     { name: "Buizel", rarity: "Common", area: "Lakita Jungle (water)" },
     { name: "Golduck", rarity: "Common", area: "Lakita Jungle (water)" },
     { name: "Wimpod", rarity: "Rare", area: "Lakita Jungle (water)" },
     { name: "Sobble", rarity: "Ultra Rare", area: "Lakita Jungle (water)" },
     { name: "Floatzel", rarity: "Uncommon", area: "Lakita Jungle (water)" },
     { name: "Mareanie", rarity: "Uncommon", area: "Lakita Jungle (water)" },
+
     { name: "Boldore", rarity: "Common", area: "Lavios Cave" },
     { name: "Graveler", rarity: "Common", area: "Lavios Cave" },
     { name: "Houndour", rarity: "Common", area: "Lavios Cave" },
@@ -245,28 +272,34 @@ window.TRACKER_DATA = {
     { name: "Coalossal", rarity: "Uncommon", area: "Lavios Cave" },
     { name: "Salandit", rarity: "Uncommon", area: "Lavios Cave" },
     { name: "Torkoal", rarity: "Uncommon", area: "Lavios Cave" },
+
     { name: "Seel", rarity: "Common", area: "Luneberg Lake" },
     { name: "Shellder", rarity: "Common", area: "Luneberg Lake" },
     { name: "Slowpoke", rarity: "Common", area: "Luneberg Lake" },
     { name: "Clauncher", rarity: "Rare", area: "Luneberg Lake" },
     { name: "Relicanth", rarity: "Ultra Rare", area: "Luneberg Lake" }, // Popplio?
     { name: "Spheal", rarity: "Uncommon", area: "Luneberg Lake" },
+
     { name: "Magikarp", rarity: "Common", area: "Luneberg Lake (fishing)" },
     { name: "Veluza", rarity: "Rare", area: "Luneberg Lake (fishing)" },
     { name: "Wishi Washi", rarity: "Ultra Rare", area: "Luneberg Lake (fishing)" },
     { name: "Luvdisc", rarity: "Uncommon", area: "Luneberg Lake (fishing)" },
+
     { name: "Grimer (Alolan)", rarity: "Common", area: "Marsh" },
     { name: "Toedscruel", rarity: "Common", area: "Marsh" },
     { name: "Weezing (Galarian)", rarity: "Common", area: "Marsh" },
     { name: "Clodsire", rarity: "Rare", area: "Marsh" },
     { name: "Goomy", rarity: "Ultra Rare", area: "Marsh" },
+    { name: "Muk (Alolan)", rarity: "Uncommon", area: "Marsh" },
     { name: "Stunfisk (Galarian)", rarity: "Uncommon", area: "Marsh" },
     { name: "Toxicroak", rarity: "Uncommon", area: "Marsh" },
+
     { name: "Lombre", rarity: "Common", area: "Marsh (water)" },
     { name: "Palpitoad", rarity: "Common", area: "Marsh (water)" },
     { name: "Skrelp", rarity: "Rare", area: "Marsh (water)" },
     { name: "Mudkip", rarity: "Ultra Rare", area: "Marsh (water)" },
     { name: "Seismitoad", rarity: "Uncommon", area: "Marsh (water)" },
+
     { name: "Comfey", rarity: "Common", area: "Murmuring Plains" },
     { name: "Cutiefly", rarity: "Common", area: "Murmuring Plains" },
     { name: "Flittle", rarity: "Common", area: "Murmuring Plains" },
@@ -279,6 +312,7 @@ window.TRACKER_DATA = {
     { name: "Cottonee", rarity: "Uncommon", area: "Murmuring Plains" },
     { name: "Espurr", rarity: "Uncommon", area: "Murmuring Plains" },
     { name: "Flabébé", rarity: "Uncommon", area: "Murmuring Plains" },
+
     { name: "Patrat", rarity: "Common", area: "Park" },
     { name: "Pidove", rarity: "Common", area: "Park" },
     { name: "Rattata", rarity: "Common", area: "Park" },
@@ -293,6 +327,7 @@ window.TRACKER_DATA = {
     { name: "Pidgey", rarity: "Uncommon", area: "Park" },
     { name: "Snubbull", rarity: "Uncommon", area: "Park" },
     { name: "Zigzagoon", rarity: "Uncommon", area: "Park" },
+
     { name: "Hoppip", rarity: "Common", area: "Road 1" },
     { name: "Ledyba", rarity: "Common", area: "Road 1" },
     { name: "Oddish", rarity: "Common", area: "Road 1" },
@@ -307,6 +342,7 @@ window.TRACKER_DATA = {
     { name: "Poochyena", rarity: "Uncommon", area: "Road 1" },
     { name: "Purrloin", rarity: "Uncommon", area: "Road 1" },
     { name: "Yamper", rarity: "Uncommon", area: "Road 1" },
+
     { name: "Buneary", rarity: "Common", area: "Road 2" },
     { name: "Bunnelby", rarity: "Common", area: "Road 2" },
     { name: "Minun", rarity: "Common", area: "Road 2" },
@@ -321,6 +357,7 @@ window.TRACKER_DATA = {
     { name: "Pachirisu", rarity: "Uncommon", area: "Road 2" },
     { name: "Skwovet", rarity: "Uncommon", area: "Road 2" },
     { name: "Tandemaus", rarity: "Uncommon", area: "Road 2" },
+
     { name: "Bouffalant", rarity: "Common", area: "Road 3" },
     { name: "Doduo", rarity: "Common", area: "Road 3" },
     { name: "Drowzee", rarity: "Common", area: "Road 3" },
@@ -335,6 +372,7 @@ window.TRACKER_DATA = {
     { name: "Rhyhorn", rarity: "Uncommon", area: "Road 3" },
     { name: "Sizzlipede", rarity: "Uncommon", area: "Road 3" },
     { name: "Stunky", rarity: "Uncommon", area: "Road 3" },
+
     { name: "Lechonk", rarity: "Common", area: "Road 4" },
     { name: "Mareep", rarity: "Common", area: "Road 4" },
     { name: "Smoliv", rarity: "Common", area: "Road 4" },
@@ -348,6 +386,7 @@ window.TRACKER_DATA = {
     { name: "Exeggcute", rarity: "Uncommon", area: "Road 4" },
     { name: "Mudbray", rarity: "Uncommon", area: "Road 4" },
     { name: "Spoink", rarity: "Uncommon", area: "Road 4" },
+
     { name: "Combee", rarity: "Common", area: "Road 5 (land)" },
     { name: "Seedot", rarity: "Common", area: "Road 5 (land)" },
     { name: "Fletchling", rarity: "Rare", area: "Road 5 (land)" },
@@ -358,9 +397,11 @@ window.TRACKER_DATA = {
     { name: "Stantler", rarity: "Uncommon", area: "Road 5 (land)" },
     { name: "Taillow", rarity: "Uncommon", area: "Road 5 (land)" },
     { name: "Thievul", rarity: "Uncommon", area: "Road 5 (land)" },
+
     { name: "Lotad", rarity: "Common", area: "Road 5 (water)" },
     { name: "Wooper", rarity: "Common", area: "Road 5 (water)" },
     { name: "Marill", rarity: "Rare", area: "Road 5 (water)" },
+
     { name: "Minccino", rarity: "Common", area: "Road 6" },
     { name: "Snover", rarity: "Common", area: "Road 6" },
     { name: "Swinub", rarity: "Common", area: "Road 6" },
@@ -372,6 +413,7 @@ window.TRACKER_DATA = {
     { name: "Deerling", rarity: "Uncommon", area: "Road 6" },
     { name: "Delibird", rarity: "Uncommon", area: "Road 6" },
     { name: "Noctowl", rarity: "Uncommon", area: "Road 6" },
+
     { name: "Diggersby", rarity: "Common", area: "Rocky Peak" },
     { name: "Graveler (Alolan)", rarity: "Common", area: "Rocky Peak" },
     { name: "Lunatone", rarity: "Common", area: "Rocky Peak" },
@@ -384,6 +426,7 @@ window.TRACKER_DATA = {
     { name: "Golett", rarity: "Uncommon", area: "Rocky Peak" },
     { name: "Klawf", rarity: "Uncommon", area: "Rocky Peak" },
     { name: "Sandslash", rarity: "Uncommon", area: "Rocky Peak" },
+
     { name: "Cubone", rarity: "Common", area: "Salar Cave" },
     { name: "Dugtrio", rarity: "Common", area: "Salar Cave" },
     { name: "Golbat", rarity: "Common", area: "Salar Cave" },
@@ -394,10 +437,12 @@ window.TRACKER_DATA = {
     { name: "Nacli", rarity: "Ultra Rare", area: "Salar Cave" },
     { name: "Loudred", rarity: "Uncommon", area: "Salar Cave" },
     { name: "Swoobat", rarity: "Uncommon", area: "Salar Cave" },
+
     { name: "Magikarp", rarity: "Common", area: "Salar Cave (fishing)" },
     { name: "Tynamo", rarity: "Rare", area: "Salar Cave (fishing)" },
     { name: "Feebas", rarity: "Ultra Rare", area: "Salar Cave (fishing)" },
     { name: "Finneon", rarity: "Uncommon", area: "Salar Cave (fishing)" },
+
     { name: "Blitzle", rarity: "Common", area: "Savanna" },
     { name: "Girafarig", rarity: "Common", area: "Savanna" },
     { name: "Litleo", rarity: "Common", area: "Savanna" },
@@ -410,6 +455,7 @@ window.TRACKER_DATA = {
     { name: "Cufant", rarity: "Uncommon", area: "Savanna" },
     { name: "Liepard", rarity: "Uncommon", area: "Savanna" },
     { name: "Pyroar", rarity: "Uncommon", area: "Savanna" },
+
     { name: "Grimer", rarity: "Common", area: "Sewers" },
     { name: "Gulpin", rarity: "Common", area: "Sewers" },
     { name: "Rattata (Alolan)", rarity: "Common", area: "Sewers" },
@@ -421,6 +467,7 @@ window.TRACKER_DATA = {
     { name: "Koffing", rarity: "Uncommon", area: "Sewers" },
     { name: "Maschiff", rarity: "Uncommon", area: "Sewers" },
     { name: "Shroodle", rarity: "Uncommon", area: "Sewers" },
+
     { name: "Crabrawler", rarity: "Common", area: "Solsticity - Beach (shore)" },
     { name: "Dwebble", rarity: "Common", area: "Solsticity - Beach (shore)" },
     { name: "Krabby", rarity: "Common", area: "Solsticity - Beach (shore)" },
@@ -430,12 +477,14 @@ window.TRACKER_DATA = {
     { name: "Sandygast", rarity: "Uncommon", area: "Solsticity - Beach (shore)" },
     { name: "Wattrel", rarity: "Uncommon", area: "Solsticity - Beach (shore)" },
     { name: "Wiglett", rarity: "Uncommon", area: "Solsticity - Beach (shore)" },
+
     { name: "Frillish", rarity: "Common", area: "Solsticity - Beach (water)" },
     { name: "Tentacool", rarity: "Common", area: "Solsticity - Beach (water)" },
     { name: "Clamperl", rarity: "Rare", area: "Solsticity - Beach (water)" },
     { name: "Staryu", rarity: "Ultra Rare", area: "Solsticity - Beach (water)" },
     { name: "Shellos (east)", rarity: "Uncommon", area: "Solsticity - Beach (water)" },
     { name: "Shellos (west)", rarity: "Uncommon", area: "Solsticity - Beach (water)" },
+
     { name: "Duskull", rarity: "Common", area: "Solsticity - Catacombs" },
     { name: "Raticate (Alolan)", rarity: "Common", area: "Solsticity - Catacombs" },
     { name: "Haunter", rarity: "Common", area: "Solsticity - Catacombs" },
@@ -443,6 +492,7 @@ window.TRACKER_DATA = {
     { name: "Marowak (Alolan)", rarity: "Ultra Rare", area: "Solsticity - Catacombs" },
     { name: "Houndstone", rarity: "Uncommon", area: "Solsticity - Catacombs" },
     { name: "Misdreavus", rarity: "Uncommon", area: "Solsticity - Catacombs" },
+
     { name: "Greavard", rarity: "Common", area: "Solsticity - Cemetery" },
     { name: "Pumpkaboo", rarity: "Common", area: "Solsticity - Cemetery" },
     { name: "Shuppet", rarity: "Common", area: "Solsticity - Cemetery" },
@@ -454,6 +504,7 @@ window.TRACKER_DATA = {
     { name: "Gastly", rarity: "Uncommon", area: "Solsticity - Cemetery" },
     { name: "Meowth (Galarian)", rarity: "Uncommon", area: "Solsticity - Cemetery" },
     { name: "Solosis", rarity: "Uncommon", area: "Solsticity - Cemetery" },
+
     { name: "Bidoof", rarity: "Common", area: "Solsticity - Lake" },
     { name: "Ducklett", rarity: "Common", area: "Solsticity - Lake" },
     { name: "Psyduck", rarity: "Common", area: "Solsticity - Lake" },
@@ -463,10 +514,12 @@ window.TRACKER_DATA = {
     { name: "Polywag", rarity: "Uncommon", area: "Solsticity - Lake" },
     { name: "Tadbulb", rarity: "Uncommon", area: "Solsticity - Lake" },
     { name: "Tympole", rarity: "Uncommon", area: "Solsticity - Lake" },
+
     { name: "Magikarp", rarity: "Common", area: "Solsticity - Lake (fishing)" },
     { name: "Barboach", rarity: "Rare", area: "Solsticity - Lake (fishing)" },
     { name: "Arrokuda", rarity: "Ultra Rare", area: "Solsticity - Lake (fishing)" },
     { name: "Goldeen", rarity: "Uncommon", area: "Solsticity - Lake (fishing)" },
+
     { name: "Ekans", rarity: "Common", area: "Sombrepine Forest" },
     { name: "Furret", rarity: "Common", area: "Sombrepine Forest" },
     { name: "Nymble", rarity: "Common", area: "Sombrepine Forest" },
@@ -480,7 +533,9 @@ window.TRACKER_DATA = {
     { name: "Mightyena", rarity: "Uncommon", area: "Sombrepine Forest" },
     { name: "Ursaring", rarity: "Uncommon", area: "Sombrepine Forest" },
     { name: "Stunfisk", rarity: "Uncommon", area: "Sombrepine Forest" },
+
     { name: "Unown", rarity: "Common", area: "Unown Place" },
+    
     { name: "Drifloon", rarity: "Common", area: "Victory Road" },
     { name: "Fearow", rarity: "Common", area: "Victory Road" },
     { name: "Gogoat", rarity: "Common", area: "Victory Road" },
@@ -542,6 +597,7 @@ window.TRACKER_DATA = {
     { area: "Solsticity - Marina", red: 26, gold: 4 },
     { area: "Solsticity - Sewer", red: 15, gold: 3 },
     { area: "Sombrepine Forest", red: 15, gold: 2 },
+    { area: "Unown Ruins", red: 0, gold: 19 },
     { area: "Victory Road", red: 20, gold: 2 },
     { area: "Pokémon League", red: 3, gold: 0 },
   ],
