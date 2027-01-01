@@ -1,6 +1,5 @@
 window.TRACKER_DATA = {
   // name, rarity (Common / Uncommon / Rare / Ultra Rare / N/A), area
-  // (sheetName is only used when players import from the old Google Sheet)
   cobblemon: [
     { name: "Meditite", rarity: "Common", area: "Asterval Mountains" },
     { name: "Rufflet", rarity: "Common", area: "Asterval Mountains" },
@@ -246,7 +245,7 @@ window.TRACKER_DATA = {
     { name: "Lilligant (Hisuian)", rarity: "Ultra Rare", area: "Lakita Jungle" },
     { name: "Carnivine", rarity: "Uncommon", area: "Lakita Jungle" },
     { name: "Lurantis", rarity: "Uncommon", area: "Lakita Jungle" },
-    { name: "Scraggy", rarity: "Uncommon", area: "Lakita Jungle", sheetName: "Scrafty" },
+    { name: "Scraggy", rarity: "Uncommon", area: "Lakita Jungle" },
     { name: "Slakoth", rarity: "Uncommon", area: "Lakita Jungle" },
 
     { name: "Magikarp", rarity: "Common", area: "Lakita Jungle (fishing)" },

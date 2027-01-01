@@ -29,7 +29,7 @@ for row in mon.iter_rows(min_row=2, max_col=4, values_only=True):
     if not name:
         continue
     name = clean(name)
-    cobblemon.append((NAME_FIXES.get(name, name), clean(rarity or "N/A"), clean(area), name if name in NAME_FIXES else None))
+    cobblemon.append((NAME_FIXES.get(name, name), clean(rarity or "N/A"), clean(area)))
 
 def js(s):
     return json.dumps(s, ensure_ascii=False)
@@ -40,12 +40,10 @@ lines.append("// Edit by hand or regenerate with tools/convert.py. Players' prog
 lines.append("// so adding rows is always safe. To rename a Cobblemon, add it to `renames` in updates.js.")
 lines.append("window.TRACKER_DATA = {")
 lines.append("  // name, rarity (Common / Uncommon / Rare / Ultra Rare / N/A), area")
-lines.append("  // (sheetName is only used when players import from the old Google Sheet)")
 lines.append("  cobblemon: [")
-for n, r, a, was in cobblemon:
-    extra = f", sheetName: {js(was)}" if was else ""
-    lines.append(f"    {{ name: {js(n)}, rarity: {js(r)}, area: {js(a)}{extra} }},")
+for n, r, a in cobblemon:
+    lines.append(f"    {{ name: {js(n)}, rarity: {js(r)}, area: {js(a)} }},")
 lines.append("  ],")
 lines.append("};")
 out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-print(f"wrote {out}: {len(cobblemon)} spawn rows, {len({n.lower() for n,_,_,_ in cobblemon})} species")
+print(f"wrote {out}: {len(cobblemon)} spawn rows, {len({n.lower() for n,_,_ in cobblemon})} species")

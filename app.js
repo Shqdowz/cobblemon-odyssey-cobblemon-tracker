@@ -35,7 +35,6 @@
     area: c.area,
     type: spawnType(c.area),
     key: slug(c.name) + '@' + slug(c.area),
-    sheetName: c.sheetName || '',
     hay: fold([c.name, c.area, rarityLabel(c.rarity), c.rarity, spawnType(c.area)].join(' ')),
   }));
 
@@ -47,8 +46,6 @@
   for (const sp of species.values()) {
     sp.rarity = sp.spawns.map(s => s.rarity).sort((a, b) => rarityRank(a) - rarityRank(b))[0];
   }
-
-  const sheetAlias = new Map(spawns.filter(s => s.sheetName).map(s => [slug(s.sheetName), s.id]));
 
   const areas = new Map();     // area name -> { name, spawns[], ids:Set, order[] }
   for (const s of spawns) {
@@ -559,30 +556,6 @@
     say(`Restored. ${t.caught} of ${t.total} Cobblemon marked as caught.`);
   }
 
-  function importSheet(text) {
-    const renames = {};
-    for (const [from, to] of Object.entries(UPDATES.renames || {})) renames[slug(from)] = slug(to);
-    let newly = 0;
-    const unknown = [];
-    for (const line of text.split(/\r?\n/)) {
-      const cols = line.split('\t').map(c => c.trim());
-      if (cols.length < 2) continue;
-      if (/^(true|false)$/i.test(cols[0])) {
-        if (!/^true$/i.test(cols[0])) continue;
-        let id = slug(cols[1]);
-        id = renames[id] || sheetAlias.get(id) || id;
-        if (!species.has(id)) { if (cols[1]) unknown.push(cols[1]); continue; }
-        if (!prog.caught.has(id)) { prog.caught.add(id); newly++; }
-      }
-    }
-    if (!newly && !unknown.length) return say('Nothing to import. Copy the columns from the sheet, including the TRUE and FALSE cells, and paste again.', true);
-    save();
-    renderAll();
-    let msg = newly ? `Imported: ${newly} Cobblemon marked as caught.` : 'No new Cobblemon to mark.';
-    if (unknown.length) msg += ` Not found here: ${[...new Set(unknown)].slice(0, 8).join(', ')}${unknown.length > 8 ? ', and more' : ''}.`;
-    say(msg, !newly);
-  }
-
   function bindBackup() {
     const dlg = $('#backup');
     $('#open-backup').addEventListener('click', () => { say(''); dlg.showModal(); });
@@ -610,11 +583,6 @@
       const t = $('#b-text').value.trim();
       if (!t) return say('Paste your backup text first.', true);
       restoreFrom(t);
-    });
-    $('#b-import').addEventListener('click', () => {
-      const t = $('#b-sheet').value;
-      if (!t.trim()) return say('Paste the copied sheet data first.', true);
-      importSheet(t);
     });
 
     let armed = null;
